@@ -1,7 +1,7 @@
 # Bedside-Buddy
-Bedside Buddy is a humanoid robot prototype built with synthetic data, that aims to lift patient morale during hospital stays with conversations, jokes, and stories with AI. A staff dashboard that tracks patient bedside requests, and a family dashboard lets patients stay in touch and update loved ones on their care once approved by hospital staff.
+Bedside Buddy is a humanoid robot prototype built with synthetic data, that aims to lift patient morale during hospital stays with conversations, jokes, and stories with AI, and patients can choose from three original instrumental tracks on their dashboard.. A staff dashboard that tracks patient bedside requests, and a family dashboard lets patients stay in touch and update loved ones on their care once approved by hospital staff.
 
-Jokes and stories remain available while bedside requests are pending, with patient permission and audience selection. The classroom demo uses synthetic data and runs locally. Optional OpenAI conversation and voice use a server-side API key. Patients can choose from three original instrumental tracks on their dashboard.
+uses synthetic data and runs locally. Optional OpenAI conversation and voice use a server-side API key. 
 
 ## ITAI 2277 portfolio
 
