@@ -15,6 +15,7 @@ function lockDashboard(reason) {
   clearTimeout(idleLockTimer);
   clearTimeout(maximumLockTimer);
   user = null;
+  resetMusic();
   stopDictation();
   chatDraft = '';
   draftTopic = null;
@@ -121,6 +122,7 @@ function speechState(speaking, state = speaking ? 'Buddy is speaking' : 'Ready t
 async function speakReply(text, {force = false, style = 'conversation'} = {}) {
   stopSpeech();
   if ((!speechEnabled && !force) || !text) return;
+  pauseMusic();
   const token = speechToken;
   if (cloudMode && user?.role === 'patient' && text.length <= 4096) {
     const controller = new AbortController();
@@ -190,6 +192,7 @@ async function speakReply(text, {force = false, style = 'conversation'} = {}) {
   window.speechSynthesis.speak(utterance);
 }
 window.addEventListener('pagehide', stopSpeech);
+window.addEventListener('pagehide', resetMusic);
 
 const $ = s => document.querySelector(s);
 const el = (tag, text, cls) => {
@@ -383,12 +386,95 @@ function patient(s) {
   c = card(copyText('A small moment of company'), true);
   c.append(el('p', copyText('Choose a joke or a short story.')));
   renderEntertainment(c);
+  renderMusic(c);
   c = card(copyText('Your notes'), true);
   const [nf, nb] = form(c, copyText('Save note'), d => api('interaction', d));
   field(nf, copyText('A thought to remember (no AI reply)'), 'text', 'textarea');
   nf.append(nb);
   s.interactions.forEach(x => c.append(el('p', x.text, 'item')));
 }
+let musicPlayer = null;
+
+function pauseMusic() {
+  musicPlayer?.audio.pause();
+}
+
+function resetMusic() {
+  musicPlayer?.dispose();
+  musicPlayer = null;
+}
+
+function renderMusic(card) {
+  if (!musicPlayer) {
+    const section = el('section', undefined, 'item');
+    section.append(el('h3', 'Music'));
+    const label = el('label', 'Choose an instrumental track');
+    const picker = el('select');
+    label.append(picker);
+    section.append(label);
+
+    for (const [file, title] of [
+           ['', 'Select a track'],
+           ['window-light', 'Window Light · Soft keys'],
+           ['evening-ferry', 'Evening Ferry · Slow arpeggio'],
+           ['small-sunday', 'Small Sunday · Upbeat keys'],
+         ]) {
+      const option = el('option', title);
+      option.value = file;
+      picker.append(option);
+    }
+
+    const status = el('p', '', 'small');
+    status.setAttribute('role', 'status');
+    const audio = el('audio');
+    audio.controls = true;
+    audio.hidden = true;
+    audio.volume = 0.45;
+    audio.setAttribute('aria-label', 'Music playback');
+    audio.addEventListener('play', () => {
+      stopDictation();
+      stopSpeech();
+    });
+    section.append(status, audio);
+
+    let controller;
+    let clipURL;
+    function clearTrack() {
+      controller?.abort();
+      audio.pause();
+      audio.hidden = true;
+      audio.removeAttribute('src');
+      audio.load();
+      if (clipURL) URL.revokeObjectURL(clipURL);
+      clipURL = null;
+    }
+    picker.onchange = async () => {
+      clearTrack();
+      if (!picker.value) {
+        status.textContent = '';
+        return;
+      }
+      controller = new AbortController();
+      const {signal} = controller;
+      status.textContent = 'Loading track…';
+      try {
+        const response = await fetch('/music/' + picker.value + '.wav', {signal});
+        if (!response.ok) throw Error('Music unavailable');
+        const clip = await response.blob();
+        if (signal.aborted) return;
+        clipURL = URL.createObjectURL(clip);
+        audio.src = clipURL;
+        audio.hidden = false;
+        status.textContent = 'Ready to play.';
+      } catch (error) {
+        if (!signal.aborted) status.textContent = 'Could not load this track. Choose another to try again.';
+      }
+    };
+    musicPlayer = {section, audio, dispose: clearTrack};
+  }
+  card.append(musicPlayer.section);
+}
+
 function renderEntertainment(card) {
   const audience = el('select');
   audience.setAttribute('aria-label', 'Audience');
@@ -674,6 +760,7 @@ $('#logout').onclick = async () => {
     clearTimeout(idleLockTimer);
     clearTimeout(maximumLockTimer);
     user = null;
+    resetMusic();
     stopDictation();
     chatDraft = '';
     draftTopic = null;
@@ -877,7 +964,10 @@ function renderChat() {
         chatDraft = text;
         draftTopic = null;
       },
-      beforeListen: stopSpeech,
+      beforeListen: () => {
+        pauseMusic();
+        stopSpeech();
+      },
       service: {
         status: () => api('speech-status'),
         transcribe: (data, signal) => api('transcribe', data, signal)

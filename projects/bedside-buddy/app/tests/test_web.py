@@ -78,6 +78,24 @@ class WebTests(unittest.TestCase):
    self.assertEqual(self.call('content', request)[0], 403)
    self.assertEqual(adapt.call_count, 2)
 
+ def test_music_routes_only_serve_bundled_tracks(self):
+  for track in ('window-light', 'evening-ferry', 'small-sunday'):
+   with self.subTest(track=track):
+    conn = http.client.HTTPConnection('127.0.0.1', self.http.server_port)
+    conn.request('GET', '/music/' + track + '.wav')
+    response = conn.getresponse()
+    audio = response.read()
+    self.assertEqual((response.status, response.getheader('Content-Type')), (200, 'audio/wav'))
+    self.assertEqual((audio[:4], audio[8:12]), (b'RIFF', b'WAVE'))
+    self.assertGreater(len(audio), 44)
+    conn.close()
+  conn = http.client.HTTPConnection('127.0.0.1', self.http.server_port)
+  conn.request('GET', '/music/../server.py')
+  response = conn.getresponse()
+  self.assertEqual(response.status, 404)
+  response.read()
+  conn.close()
+
  def test_room_preferences_roundtrip(self):
   choices={
    'room_temperature':'Warmer','room_lighting':'Soft lighting','room_noise':'Quiet',

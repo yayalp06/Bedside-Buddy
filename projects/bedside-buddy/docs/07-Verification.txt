@@ -1,6 +1,6 @@
 Bedside Buddy Phase 05 verification
 
-HTTP tests used in-memory requests and temporary databases. Cloud replies and narration used test doubles. Live entertainment quality was not auditioned.
+HTTP tests used in-memory requests and temporary databases. Cloud calls used test doubles. Tests verified all three audio files are served as WAV and unlisted paths are rejected. The recordings were decoded and checked for duration, distinct content, and clipping. Browser playback and live authenticated cloud calls were not tested.
 
 test_assignment_revocation_is_immediate (test_backend.BackendTests.test_assignment_revocation_is_immediate) ... ok
 test_authentication_and_logout (test_backend.BackendTests.test_authentication_and_logout) ... ok
@@ -51,6 +51,7 @@ test_family_updates_and_messages_require_current_approval (test_web.WebTests.tes
 test_invalid_credentials_do_not_crash_server (test_web.WebTests.test_invalid_credentials_do_not_crash_server) ... ok
 test_invalid_setup_leaves_no_database (test_web.WebTests.test_invalid_setup_leaves_no_database) ... ok
 test_local_transcription_is_patient_only_and_not_saved_as_chat (test_web.WebTests.test_local_transcription_is_patient_only_and_not_saved_as_chat) ... ok
+test_music_routes_only_serve_bundled_tracks (test_web.WebTests.test_music_routes_only_serve_bundled_tracks) ... ok
 test_origin_session_validation (test_web.WebTests.test_origin_session_validation) ... ok
 test_patient_navigation_saved_for_assigned_staff (test_web.WebTests.test_patient_navigation_saved_for_assigned_staff) ... ok
 test_patient_staff_roundtrip (test_web.WebTests.test_patient_staff_roundtrip) ... ok
@@ -60,6 +61,6 @@ test_static_and_unknown_routes (test_web.WebTests.test_static_and_unknown_routes
 test_topic_catalog_requires_patient_and_selects_exact_article (test_web.WebTests.test_topic_catalog_requires_patient_and_selects_exact_article) ... ok
 
 ----------------------------------------------------------------------
-Ran 56 tests in 12.028s
+Ran 57 tests in 11.878s
 
 OK

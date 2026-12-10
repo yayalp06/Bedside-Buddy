@@ -114,6 +114,13 @@ class Handler(BaseHTTPRequestHandler):
                     "saved": json.loads((ROOT / "wording.json").read_text()),
                 },
             )
+        if path in (
+            "/music/window-light.wav",
+            "/music/evening-ferry.wav",
+            "/music/small-sunday.wav",
+        ):
+            track = ROOT / "web" / "music" / path.rsplit("/", 1)[1]
+            return self.reply(200, track.read_bytes(), mime="audio/wav")
         if path in ("/", "/app.js", "/style.css", "/navigation.js", "/dictation.js"):
             name = {
                 "/": "index.html",

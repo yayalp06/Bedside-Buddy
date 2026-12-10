@@ -34,6 +34,10 @@ Run the automated tests from `app/` with `python3 -m unittest discover -s tests 
 
 Open [Start_AI_Bedside_Buddy.command](app/Start_AI_Bedside_Buddy.command), enter an API key in the hidden Terminal prompt, and enable **AI conversation** as the demo patient. The [cloud setup guide](app/CLOUD_SETUP.md) includes a short walkthrough for conversation follow-ups, voice preview, jokes, stories, and optional cloud reference documents.
 
+## Patient dashboard music
+
+Under **A small moment of company**, choose a track in **Music** and press Play. Three [original instrumental recordings](app/web/music/README.md) are included and play without a key or internet connection.
+
 ## Project folders
 
 - [app/](app/) contains the application, synthetic inputs, tests, and optional configuration guides.
