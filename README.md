@@ -8,8 +8,7 @@ uses synthetic data and runs locally. Optional OpenAI conversation and voice use
 | Order | Work | What to review |
 | --- | --- | --- |
 | 1 | [Bedside Buddy final project](projects/bedside-buddy/) | Runnable application with optional cloud chat and voice, final presentation, technical report, user guide, and tests |
-| 2 | [Course notes and resources](notes/) | Lessons on data contracts, authorization, retrieval, and verification |
-| 3 | [Portfolio presentation](presentation/Pf_YahmeaniaPowell_ITAI_2277.pdf) | Five-slide employer overview |
+| 2 | [Portfolio presentation](presentation/Pf_YahmeaniaPowell_ITAI_2277.pdf) | Five-slide employer overview |
 
 ## Skills demonstrated
 
