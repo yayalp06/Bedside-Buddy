@@ -42,21 +42,21 @@ class CompanionTests(unittest.TestCase):
   self.assertEqual(response['sources'], [{
       'title':'Indoor herbs guide.pdf', 'source':'Cloud reference collection'}])
 
- def test_adaptation_sends_only_the_library_seed_and_audience(self):
+ def test_generation_sends_only_kind_audience_and_theme(self):
   self.c.chat('one', 'A private conversation', False)
   def provider(payload, key):
    self.calls.append(payload)
    return {'text':'A little kite danced on the breeze.'}
   self.c.provider = provider
-  item = {'title':'Kite', 'text':'A blue kite took flight.', 'unrelated':'do not send'}
-  reply = self.c.adapt_entertainment(item, 'story', 'adult')
+  reply = self.c.generate_entertainment('story', 'adult')
   self.assertEqual(reply, 'A little kite danced on the breeze.')
-  self.assertEqual(json.loads(self.calls[0]['input']), {
-      'kind':'story', 'audience':'adult', 'title':'Kite', 'seed':item['text']})
+  data = json.loads(self.calls[0]['input'])
+  self.assertEqual(set(data), {'kind', 'audience', 'theme'})
+  self.assertEqual((data['kind'], data['audience']), ('story', 'adult'))
   self.assertFalse(self.calls[0]['store'])
   self.c.provider = lambda *args: {'text':'x' * 451}
   with self.assertRaises(AIUnavailable):
-   self.c.adapt_entertainment(item, 'joke', 'adult')
+   self.c.generate_entertainment('joke', 'adult')
 
  def test_local_never_calls_provider(self):
   r=self.c.chat('one','garden plants',False)

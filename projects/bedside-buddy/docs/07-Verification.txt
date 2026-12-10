@@ -1,6 +1,6 @@
 Bedside Buddy Phase 05 verification
 
-HTTP tests used in-memory requests and temporary databases. Cloud calls used test doubles. The regression test verifies that both jokes and stories remain available while a request is open or acknowledged, and that withdrawing permission still blocks them. Live authenticated cloud calls were not tested.
+HTTP tests used in-memory requests and temporary databases. Cloud replies and narration used test doubles. Live entertainment quality was not auditioned.
 
 test_assignment_revocation_is_immediate (test_backend.BackendTests.test_assignment_revocation_is_immediate) ... ok
 test_authentication_and_logout (test_backend.BackendTests.test_authentication_and_logout) ... ok
@@ -18,12 +18,12 @@ test_staff_dashboard_and_activity_pagination (test_backend.BackendTests.test_sta
 test_staff_denial_and_revocation (test_backend.BackendTests.test_staff_denial_and_revocation) ... ok
 test_unassigned_staff_cannot_read_or_review (test_backend.BackendTests.test_unassigned_staff_cannot_read_or_review) ... ok
 test_validation_and_audit (test_backend.BackendTests.test_validation_and_audit) ... ok
-test_adaptation_sends_only_the_library_seed_and_audience (test_companion.CompanionTests.test_adaptation_sends_only_the_library_seed_and_audience) ... ok
 test_bounded_history_and_validation (test_companion.CompanionTests.test_bounded_history_and_validation) ... ok
 test_cloud_errors_distinguish_quota_and_credentials (test_companion.CompanionTests.test_cloud_errors_distinguish_quota_and_credentials) ... ok
 test_cloud_library_is_opt_in_and_returns_citations (test_companion.CompanionTests.test_cloud_library_is_opt_in_and_returns_citations) ... ok
 test_context_isolation_and_reset (test_companion.CompanionTests.test_context_isolation_and_reset) ... ok
 test_draft_is_only_returned (test_companion.CompanionTests.test_draft_is_only_returned) ... ok
+test_generation_sends_only_kind_audience_and_theme (test_companion.CompanionTests.test_generation_sends_only_kind_audience_and_theme) ... ok
 test_import_validation_is_atomic_and_idempotent (test_companion.CompanionTests.test_import_validation_is_atomic_and_idempotent) ... ok
 test_invalid_model_reply_does_not_enter_memory (test_companion.CompanionTests.test_invalid_model_reply_does_not_enter_memory) ... ok
 test_local_never_calls_provider (test_companion.CompanionTests.test_local_never_calls_provider) ... ok
@@ -44,7 +44,7 @@ test_pcm_transcription_is_a_draft_and_audio_not_saved (test_speech.SpeechTests.t
 test_existing_database_is_rejected_before_password_prompt (test_startup.StartupTests.test_existing_database_is_rejected_before_password_prompt) ... ok
 test_short_password_returns_usage_error_without_creating_database (test_startup.StartupTests.test_short_password_returns_usage_error_without_creating_database) ... ok
 test_chat_roles_search_and_no_automatic_request (test_web.WebTests.test_chat_roles_search_and_no_automatic_request) ... ok
-test_cloud_entertainment_uses_only_permitted_seeds_and_falls_back (test_web.WebTests.test_cloud_entertainment_uses_only_permitted_seeds_and_falls_back) ... ok
+test_cloud_entertainment_requires_permission_and_falls_back (test_web.WebTests.test_cloud_entertainment_requires_permission_and_falls_back) ... ok
 test_cloud_voice_requires_patient_and_returns_audio (test_web.WebTests.test_cloud_voice_requires_patient_and_returns_audio) ... ok
 test_family_revocation_and_projection (test_web.WebTests.test_family_revocation_and_projection) ... ok
 test_family_updates_and_messages_require_current_approval (test_web.WebTests.test_family_updates_and_messages_require_current_approval) ... ok
@@ -60,6 +60,6 @@ test_static_and_unknown_routes (test_web.WebTests.test_static_and_unknown_routes
 test_topic_catalog_requires_patient_and_selects_exact_article (test_web.WebTests.test_topic_catalog_requires_patient_and_selects_exact_article) ... ok
 
 ----------------------------------------------------------------------
-Ran 56 tests in 12.418s
+Ran 56 tests in 12.028s
 
 OK

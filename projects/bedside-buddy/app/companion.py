@@ -1,6 +1,6 @@
 """Searchable local knowledge and opt-in cloud conversation. No patient DB access."""
 
-import json, os, re, sqlite3, ssl, sys, urllib.request, urllib.error
+import json, os, re, sqlite3, ssl, sys, secrets, urllib.request, urllib.error
 from functools import lru_cache
 from pathlib import Path
 
@@ -295,18 +295,33 @@ class Companion:
     def clear(self, session):
         self.histories.pop(session, None)
 
-    def adapt_entertainment(self, item, kind, audience):
+    def generate_entertainment(self, kind, audience):
         if not self.status()["ai_available"]:
             raise AIUnavailable("Cloud entertainment is unavailable.")
         limit = 450 if kind == "joke" else 1400
+        themes = {
+            "joke": ("an overly organized cat", "a competitive houseplant",
+                     "a sleepy café", "a grocery cart with opinions", "a tiny museum"),
+            "story": ("a rooftop garden", "a ferry at sunrise", "a neighborhood bakery",
+                      "a library after closing", "a kite festival"),
+        }
+        delivery = {
+            "joke": (
+                "Tell one fresh, clean joke. Use a specific everyday setup with an "
+                "unexpected but logical twist. Favor dry observation or a tiny absurd scene. "
+                "Skip stock riddles, groaner puns, and any explanation after the punch line."
+            ),
+            "story": (
+                "Tell one original story in about 100 to 150 words. Give the main character "
+                "a small goal, add one vivid sensory detail and a gentle surprise, "
+                "then end with a satisfying payoff. Avoid a stated moral."
+            ),
+        }
         instructions = (
-            "Adapt the approved library seed into clean, all-ages entertainment for "
-            "a synthetic bedside demo. Preserve the seed's theme and gentle tone. "
-            "Avoid medical themes, advice, scary events, ridicule, stereotypes, and "
-            "personal references. Use plain text and write for spoken delivery. "
-            "For a joke, use a short setup and end at the punch line. For a story, "
-            "use a clear beginning, middle, and calm ending in under 150 words. "
-            "Do not add notes or stage directions. Return only the requested JSON."
+            f"{delivery[kind]} Write for the stated audience and for natural spoken delivery. "
+            "Keep it suitable for a bedside setting. Avoid medical themes, scary events, "
+            "ridicule, stereotypes, personal references, and stage directions. "
+            "Use plain text and return only the requested JSON."
         )
         result = self.provider(
             {
@@ -317,8 +332,7 @@ class Companion:
                 "input": json.dumps({
                     "kind": kind,
                     "audience": audience,
-                    "title": item.get("title", ""),
-                    "seed": item["text"],
+                    "theme": secrets.choice(themes[kind]),
                 }),
                 "text": {
                     "format": {

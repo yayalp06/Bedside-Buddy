@@ -50,12 +50,12 @@ class WebTests(unittest.TestCase):
    self.assertEqual(self.call('cloud-voice',{'text':'Hello','style':'story'})[0],403)
    synth.assert_called_once_with('Hello','story','test-key')
 
- def test_cloud_entertainment_uses_only_permitted_seeds_and_falls_back(self):
+ def test_cloud_entertainment_requires_permission_and_falls_back(self):
   from companion import AIUnavailable
   self.login('patient-demo')
   request = {'kind': 'story', 'audience': 'adult', 'cloud': True}
   companion = companion_for(self.http)
-  with patch.object(companion, 'adapt_entertainment', return_value='A small garden grew.') as adapt:
+  with patch.object(companion, 'generate_entertainment', return_value='A small garden grew.') as adapt:
    blocked = self.call('content', request)[1]['data']
    self.assertEqual(blocked['items'], [])
    adapt.assert_not_called()
@@ -65,9 +65,8 @@ class WebTests(unittest.TestCase):
    self.assertEqual(status, 200)
    item, = response['data']['items']
    self.assertEqual((item['mode'], item['text']), ('ai', 'A small garden grew.'))
-   seed, kind, audience = adapt.call_args.args
-   self.assertEqual((seed['content_id'], kind, audience), (item['content_id'], 'story', 'adult'))
-   self.assertIn('adult', seed['audience'])
+   adapt.assert_called_once_with('story', 'adult')
+   self.assertIsNone(item['content_id'])
 
    adapt.side_effect = AIUnavailable('Offline')
    status, response = self.call('content', request)

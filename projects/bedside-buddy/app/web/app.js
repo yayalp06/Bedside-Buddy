@@ -448,7 +448,7 @@ function renderEntertainment(card) {
         const item = items[Math.floor(Math.random() * items.length)];
         if (item.title) output.append(el('h3', item.title));
         if (cloud) output.append(el(
-            'p', item.mode === 'ai' ? 'AI adaptation of a library selection' : 'From Buddy’s library',
+            'p', item.mode === 'ai' ? 'Created by AI' : 'From Buddy’s library',
             'small'));
         output.append(el('p', item.text));
         const narration = item.text;
@@ -762,7 +762,7 @@ function renderChat() {
   aiControls.append(
       modeLabel,
       el('p',
-         'When AI conversation is on, OpenAI receives your messages, recent conversation, matching articles, selected library jokes and stories, and text Buddy reads aloud. Buddy uses an AI-generated voice. Use synthetic details only.',
+         'When AI conversation is on, OpenAI receives your messages, recent conversation, matching articles, the selected entertainment type and audience, and text Buddy reads aloud. Buddy uses an AI-generated voice. Use synthetic details only.',
          'small'));
   c.append(controls, aiControls);
   populateVoiceChoices();

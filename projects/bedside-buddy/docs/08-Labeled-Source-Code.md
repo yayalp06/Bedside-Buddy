@@ -497,7 +497,7 @@ function renderEntertainment(card) {
         const item = items[Math.floor(Math.random() * items.length)];
         if (item.title) output.append(el('h3', item.title));
         if (cloud) output.append(el(
-            'p', item.mode === 'ai' ? 'AI adaptation of a library selection' : 'From Buddy’s library',
+            'p', item.mode === 'ai' ? 'Created by AI' : 'From Buddy’s library',
             'small'));
         output.append(el('p', item.text));
         const narration = item.text;
@@ -811,7 +811,7 @@ function renderChat() {
   aiControls.append(
       modeLabel,
       el('p',
-         'When AI conversation is on, OpenAI receives your messages, recent conversation, matching articles, selected library jokes and stories, and text Buddy reads aloud. Buddy uses an AI-generated voice. Use synthetic details only.',
+         'When AI conversation is on, OpenAI receives your messages, recent conversation, matching articles, the selected entertainment type and audience, and text Buddy reads aloud. Buddy uses an AI-generated voice. Use synthetic details only.',
          'small'));
   c.append(controls, aiControls);
   populateVoiceChoices();
@@ -2591,15 +2591,16 @@ class Handler(BaseHTTPRequestHandler):
                     explain=cloud or data.get("explain") is True,
                 )
                 if cloud and result["items"]:
-                    seed = secrets.choice(result["items"])
-                    item = {**seed, "mode": "local"}
                     try:
-                        item["text"] = companion_for(self.server).adapt_entertainment(
-                            seed, kind, audience
-                        )
-                        item["mode"] = "ai"
+                        text = companion_for(self.server).generate_entertainment(kind, audience)
+                        item = {
+                            "content_id": None,
+                            "title": "Buddy’s joke" if kind == "joke" else "Buddy’s story",
+                            "text": text,
+                            "mode": "ai",
+                        }
                     except AIUnavailable:
-                        pass
+                        item = {**secrets.choice(result["items"]), "mode": "local"}
                     b.record_dashboard(token, "entertainment", {
                         "content_id": item["content_id"],
                         "title": item.get("title", ""),
@@ -3642,7 +3643,7 @@ Indexes curated reference material with SQLite FTS5. Produces local replies and 
 ````python
 """Searchable local knowledge and opt-in cloud conversation. No patient DB access."""
 
-import json, os, re, sqlite3, ssl, sys, urllib.request, urllib.error
+import json, os, re, sqlite3, ssl, sys, secrets, urllib.request, urllib.error
 from functools import lru_cache
 from pathlib import Path
 
@@ -3937,18 +3938,33 @@ class Companion:
     def clear(self, session):
         self.histories.pop(session, None)
 
-    def adapt_entertainment(self, item, kind, audience):
+    def generate_entertainment(self, kind, audience):
         if not self.status()["ai_available"]:
             raise AIUnavailable("Cloud entertainment is unavailable.")
         limit = 450 if kind == "joke" else 1400
+        themes = {
+            "joke": ("an overly organized cat", "a competitive houseplant",
+                     "a sleepy café", "a grocery cart with opinions", "a tiny museum"),
+            "story": ("a rooftop garden", "a ferry at sunrise", "a neighborhood bakery",
+                      "a library after closing", "a kite festival"),
+        }
+        delivery = {
+            "joke": (
+                "Tell one fresh, clean joke. Use a specific everyday setup with an "
+                "unexpected but logical twist. Favor dry observation or a tiny absurd scene. "
+                "Skip stock riddles, groaner puns, and any explanation after the punch line."
+            ),
+            "story": (
+                "Tell one original story in about 100 to 150 words. Give the main character "
+                "a small goal, add one vivid sensory detail and a gentle surprise, "
+                "then end with a satisfying payoff. Avoid a stated moral."
+            ),
+        }
         instructions = (
-            "Adapt the approved library seed into clean, all-ages entertainment for "
-            "a synthetic bedside demo. Preserve the seed's theme and gentle tone. "
-            "Avoid medical themes, advice, scary events, ridicule, stereotypes, and "
-            "personal references. Use plain text and write for spoken delivery. "
-            "For a joke, use a short setup and end at the punch line. For a story, "
-            "use a clear beginning, middle, and calm ending in under 150 words. "
-            "Do not add notes or stage directions. Return only the requested JSON."
+            f"{delivery[kind]} Write for the stated audience and for natural spoken delivery. "
+            "Keep it suitable for a bedside setting. Avoid medical themes, scary events, "
+            "ridicule, stereotypes, personal references, and stage directions. "
+            "Use plain text and return only the requested JSON."
         )
         result = self.provider(
             {
@@ -3959,8 +3975,7 @@ class Companion:
                 "input": json.dumps({
                     "kind": kind,
                     "audience": audience,
-                    "title": item.get("title", ""),
-                    "seed": item["text"],
+                    "theme": secrets.choice(themes[kind]),
                 }),
                 "text": {
                     "format": {
@@ -4731,12 +4746,12 @@ class WebTests(unittest.TestCase):
    self.assertEqual(self.call('cloud-voice',{'text':'Hello','style':'story'})[0],403)
    synth.assert_called_once_with('Hello','story','test-key')
 
- def test_cloud_entertainment_uses_only_permitted_seeds_and_falls_back(self):
+ def test_cloud_entertainment_requires_permission_and_falls_back(self):
   from companion import AIUnavailable
   self.login('patient-demo')
   request = {'kind': 'story', 'audience': 'adult', 'cloud': True}
   companion = companion_for(self.http)
-  with patch.object(companion, 'adapt_entertainment', return_value='A small garden grew.') as adapt:
+  with patch.object(companion, 'generate_entertainment', return_value='A small garden grew.') as adapt:
    blocked = self.call('content', request)[1]['data']
    self.assertEqual(blocked['items'], [])
    adapt.assert_not_called()
@@ -4746,9 +4761,8 @@ class WebTests(unittest.TestCase):
    self.assertEqual(status, 200)
    item, = response['data']['items']
    self.assertEqual((item['mode'], item['text']), ('ai', 'A small garden grew.'))
-   seed, kind, audience = adapt.call_args.args
-   self.assertEqual((seed['content_id'], kind, audience), (item['content_id'], 'story', 'adult'))
-   self.assertIn('adult', seed['audience'])
+   adapt.assert_called_once_with('story', 'adult')
+   self.assertIsNone(item['content_id'])
 
    adapt.side_effect = AIUnavailable('Offline')
    status, response = self.call('content', request)
@@ -4997,21 +5011,21 @@ class CompanionTests(unittest.TestCase):
   self.assertEqual(response['sources'], [{
       'title':'Indoor herbs guide.pdf', 'source':'Cloud reference collection'}])
 
- def test_adaptation_sends_only_the_library_seed_and_audience(self):
+ def test_generation_sends_only_kind_audience_and_theme(self):
   self.c.chat('one', 'A private conversation', False)
   def provider(payload, key):
    self.calls.append(payload)
    return {'text':'A little kite danced on the breeze.'}
   self.c.provider = provider
-  item = {'title':'Kite', 'text':'A blue kite took flight.', 'unrelated':'do not send'}
-  reply = self.c.adapt_entertainment(item, 'story', 'adult')
+  reply = self.c.generate_entertainment('story', 'adult')
   self.assertEqual(reply, 'A little kite danced on the breeze.')
-  self.assertEqual(json.loads(self.calls[0]['input']), {
-      'kind':'story', 'audience':'adult', 'title':'Kite', 'seed':item['text']})
+  data = json.loads(self.calls[0]['input'])
+  self.assertEqual(set(data), {'kind', 'audience', 'theme'})
+  self.assertEqual((data['kind'], data['audience']), ('story', 'adult'))
   self.assertFalse(self.calls[0]['store'])
   self.c.provider = lambda *args: {'text':'x' * 451}
   with self.assertRaises(AIUnavailable):
-   self.c.adapt_entertainment(item, 'joke', 'adult')
+   self.c.generate_entertainment('joke', 'adult')
 
  def test_local_never_calls_provider(self):
   r=self.c.chat('one','garden plants',False)

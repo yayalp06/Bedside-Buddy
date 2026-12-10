@@ -409,15 +409,16 @@ class Handler(BaseHTTPRequestHandler):
                     explain=cloud or data.get("explain") is True,
                 )
                 if cloud and result["items"]:
-                    seed = secrets.choice(result["items"])
-                    item = {**seed, "mode": "local"}
                     try:
-                        item["text"] = companion_for(self.server).adapt_entertainment(
-                            seed, kind, audience
-                        )
-                        item["mode"] = "ai"
+                        text = companion_for(self.server).generate_entertainment(kind, audience)
+                        item = {
+                            "content_id": None,
+                            "title": "Buddy’s joke" if kind == "joke" else "Buddy’s story",
+                            "text": text,
+                            "mode": "ai",
+                        }
                     except AIUnavailable:
-                        pass
+                        item = {**secrets.choice(result["items"]), "mode": "local"}
                     b.record_dashboard(token, "entertainment", {
                         "content_id": item["content_id"],
                         "title": item.get("title", ""),
