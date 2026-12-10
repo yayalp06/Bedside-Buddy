@@ -7,11 +7,9 @@ uses synthetic data and runs locally. Optional OpenAI conversation and voice use
 
 | Order | Work | What to review |
 | --- | --- | --- |
-| 1 | [Synthetic data preparation](assignments/01-synthetic-data-preparation/) | Data report and field dictionary for the 100-profile demo cohort |
-| 2 | [Integrated prototype assignment](assignments/02-integrated-prototype/) | Phase 04 report on connecting the browser, Python API, and database |
-| 3 | [Bedside Buddy final project](projects/bedside-buddy/) | Runnable application with optional cloud chat and voice, final presentation, technical report, user guide, and tests |
-| 4 | [Course notes and resources](notes/) | Lessons on data contracts, authorization, retrieval, and verification |
-| 5 | [Portfolio presentation](presentation/Pf_YahmeaniaPowell_ITAI_2277.pdf) | Five-slide employer overview |
+| 1 | [Bedside Buddy final project](projects/bedside-buddy/) | Runnable application with optional cloud chat and voice, final presentation, technical report, user guide, and tests |
+| 2 | [Course notes and resources](notes/) | Lessons on data contracts, authorization, retrieval, and verification |
+| 3 | [Portfolio presentation](presentation/Pf_YahmeaniaPowell_ITAI_2277.pdf) | Five-slide employer overview |
 
 ## Skills demonstrated
 
