@@ -1,0 +1,41 @@
+{
+  "retrieved_date": "2026-11-03",
+  "sources": [
+    {
+      "file": "sources/Bedside_Buddy_Content_Library.json",
+      "bytes": 20673,
+      "sha256": "e1194eac0e3cb7b499820185a9aae77199e1bc2066197238ab6203487e658a94",
+      "retrieval": "Referenced chat 6a98a32f-6aac-83ea-9ee9-f46e35ad977a attachment cache; original /mnt/data path unavailable"
+    },
+    {
+      "file": "sources/Bedside_Buddy_Data_Dictionary.csv",
+      "bytes": 6492,
+      "sha256": "7817349771fc56d1a04b5a77dcfc92e51574e2f002557470a6c21f5bbe19d503",
+      "retrieval": "Referenced chat 6a98a32f-6aac-83ea-9ee9-f46e35ad977a attachment cache; original /mnt/data path unavailable"
+    },
+    {
+      "file": "sources/Bedside_Buddy_Data_Report(1).pdf",
+      "bytes": 99676,
+      "sha256": "e3c4dd4a2532754451376f392466b478895281536a44baed3d408f80ac110bc6",
+      "retrieval": "Referenced chat 6a98a32f-6aac-83ea-9ee9-f46e35ad977a attachment cache; original /mnt/data path unavailable"
+    },
+    {
+      "file": "sources/Bedside_Buddy_Findings.md",
+      "bytes": 5547,
+      "sha256": "59a9710a63f0a8d3a486d1322a686b9551177389d23c1583e6897128d303e476",
+      "retrieval": "Referenced chat 6a98a32f-6aac-83ea-9ee9-f46e35ad977a attachment cache; original /mnt/data path unavailable"
+    },
+    {
+      "file": "sources/Bedside_Buddy_Inspection_and_Methods.md",
+      "bytes": 7312,
+      "sha256": "83dda1e9a29a6fe9c230cced9881b2b6df21f2b0009a5e12c506a58e8dd58c09",
+      "retrieval": "Referenced chat 6a98a32f-6aac-83ea-9ee9-f46e35ad977a attachment cache; original /mnt/data path unavailable"
+    },
+    {
+      "file": "sources/Bedside_Buddy_Validated_Master.csv",
+      "bytes": 62876,
+      "sha256": "4f8d0479192640338734890a5ea69823b5c40bdf6e32675b64aa74a94a482338",
+      "retrieval": "Referenced chat 6a98a32f-6aac-83ea-9ee9-f46e35ad977a attachment cache; original /mnt/data path unavailable"
+    }
+  ]
+}

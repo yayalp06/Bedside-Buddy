@@ -1,0 +1,1 @@
+JavaScript syntax and mocked speech lifecycle checks passed: speech start, explicit stop, stale callback protection, completion, and mute. All 19 backend/companion tests passed. Seven HTTP tests could not run because the sandbox disallowed binding a loopback socket. Real browser voice/audio and visual playback have not been verified in this environment.

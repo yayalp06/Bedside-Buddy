@@ -1,0 +1,65 @@
+Bedside Buddy Phase 05 verification
+
+HTTP tests used in-memory requests and temporary databases. Cloud calls used test doubles. The regression test verifies that both jokes and stories remain available while a request is open or acknowledged, and that withdrawing permission still blocks them. Live authenticated cloud calls were not tested.
+
+test_assignment_revocation_is_immediate (test_backend.BackendTests.test_assignment_revocation_is_immediate) ... ok
+test_authentication_and_logout (test_backend.BackendTests.test_authentication_and_logout) ... ok
+test_entertainment_gates (test_backend.BackendTests.test_entertainment_gates) ... ok
+test_family_grant_revoke (test_backend.BackendTests.test_family_grant_revoke) ... ok
+test_import_roundtrip_idempotent (test_backend.BackendTests.test_import_roundtrip_idempotent) ... ok
+test_legacy_patient_grants_require_staff_review (test_backend.BackendTests.test_legacy_patient_grants_require_staff_review) ... ok
+test_patient_and_family_cannot_approve_or_read_staff_dashboard (test_backend.BackendTests.test_patient_and_family_cannot_approve_or_read_staff_dashboard) ... ok
+test_patient_isolation_and_roles (test_backend.BackendTests.test_patient_isolation_and_roles) ... ok
+test_request_workflow (test_backend.BackendTests.test_request_workflow) ... ok
+test_rollback_invalid_import (test_backend.BackendTests.test_rollback_invalid_import) ... ok
+test_sessions_expire_and_password_attempts_are_limited (test_backend.BackendTests.test_sessions_expire_and_password_attempts_are_limited) ... ok
+test_staff_cannot_override_withdrawn_consent_or_stale_review (test_backend.BackendTests.test_staff_cannot_override_withdrawn_consent_or_stale_review) ... ok
+test_staff_dashboard_and_activity_pagination (test_backend.BackendTests.test_staff_dashboard_and_activity_pagination) ... ok
+test_staff_denial_and_revocation (test_backend.BackendTests.test_staff_denial_and_revocation) ... ok
+test_unassigned_staff_cannot_read_or_review (test_backend.BackendTests.test_unassigned_staff_cannot_read_or_review) ... ok
+test_validation_and_audit (test_backend.BackendTests.test_validation_and_audit) ... ok
+test_adaptation_sends_only_the_library_seed_and_audience (test_companion.CompanionTests.test_adaptation_sends_only_the_library_seed_and_audience) ... ok
+test_bounded_history_and_validation (test_companion.CompanionTests.test_bounded_history_and_validation) ... ok
+test_cloud_errors_distinguish_quota_and_credentials (test_companion.CompanionTests.test_cloud_errors_distinguish_quota_and_credentials) ... ok
+test_cloud_library_is_opt_in_and_returns_citations (test_companion.CompanionTests.test_cloud_library_is_opt_in_and_returns_citations) ... ok
+test_context_isolation_and_reset (test_companion.CompanionTests.test_context_isolation_and_reset) ... ok
+test_draft_is_only_returned (test_companion.CompanionTests.test_draft_is_only_returned) ... ok
+test_import_validation_is_atomic_and_idempotent (test_companion.CompanionTests.test_import_validation_is_atomic_and_idempotent) ... ok
+test_invalid_model_reply_does_not_enter_memory (test_companion.CompanionTests.test_invalid_model_reply_does_not_enter_memory) ... ok
+test_local_never_calls_provider (test_companion.CompanionTests.test_local_never_calls_provider) ... ok
+test_missing_key_and_failed_provider_keep_history (test_companion.CompanionTests.test_missing_key_and_failed_provider_keep_history) ... ok
+test_no_storage_and_only_known_citations (test_companion.CompanionTests.test_no_storage_and_only_known_citations) ... ok
+test_obvious_urgent_message_is_not_a_routine_draft (test_companion.CompanionTests.test_obvious_urgent_message_is_not_a_routine_draft) ... ok
+test_provider_errors_hide_secrets (test_companion.CompanionTests.test_provider_errors_hide_secrets) ... ok
+test_search_and_safe_query (test_companion.CompanionTests.test_search_and_safe_query) ... ok
+test_selected_topic_does_not_override_urgent_message (test_companion.CompanionTests.test_selected_topic_does_not_override_urgent_message) ... ok
+test_tls_uses_macos_bundle_when_python_has_no_trust_paths (test_companion.CompanionTests.test_tls_uses_macos_bundle_when_python_has_no_trust_paths) ... ok
+test_topic_catalog_and_selected_topic_reply (test_companion.CompanionTests.test_topic_catalog_and_selected_topic_reply) ... ok
+test_unknown_or_malformed_topic_is_rejected (test_companion.CompanionTests.test_unknown_or_malformed_topic_is_rejected) ... ok
+test_previous_database_preserves_conversations (test_meal_migration.MealMigrationTests.test_previous_database_preserves_conversations) ... ok
+test_engine_failure_does_not_expose_internal_details (test_speech.SpeechTests.test_engine_failure_does_not_expose_internal_details) ... ok
+test_malformed_oversize_and_wrong_audio_are_rejected (test_speech.SpeechTests.test_malformed_oversize_and_wrong_audio_are_rejected) ... ok
+test_not_configured_has_no_remote_fallback (test_speech.SpeechTests.test_not_configured_has_no_remote_fallback) ... ok
+test_pcm_transcription_is_a_draft_and_audio_not_saved (test_speech.SpeechTests.test_pcm_transcription_is_a_draft_and_audio_not_saved) ... ok
+test_existing_database_is_rejected_before_password_prompt (test_startup.StartupTests.test_existing_database_is_rejected_before_password_prompt) ... ok
+test_short_password_returns_usage_error_without_creating_database (test_startup.StartupTests.test_short_password_returns_usage_error_without_creating_database) ... ok
+test_chat_roles_search_and_no_automatic_request (test_web.WebTests.test_chat_roles_search_and_no_automatic_request) ... ok
+test_cloud_entertainment_uses_only_permitted_seeds_and_falls_back (test_web.WebTests.test_cloud_entertainment_uses_only_permitted_seeds_and_falls_back) ... ok
+test_cloud_voice_requires_patient_and_returns_audio (test_web.WebTests.test_cloud_voice_requires_patient_and_returns_audio) ... ok
+test_family_revocation_and_projection (test_web.WebTests.test_family_revocation_and_projection) ... ok
+test_family_updates_and_messages_require_current_approval (test_web.WebTests.test_family_updates_and_messages_require_current_approval) ... ok
+test_invalid_credentials_do_not_crash_server (test_web.WebTests.test_invalid_credentials_do_not_crash_server) ... ok
+test_invalid_setup_leaves_no_database (test_web.WebTests.test_invalid_setup_leaves_no_database) ... ok
+test_local_transcription_is_patient_only_and_not_saved_as_chat (test_web.WebTests.test_local_transcription_is_patient_only_and_not_saved_as_chat) ... ok
+test_origin_session_validation (test_web.WebTests.test_origin_session_validation) ... ok
+test_patient_navigation_saved_for_assigned_staff (test_web.WebTests.test_patient_navigation_saved_for_assigned_staff) ... ok
+test_patient_staff_roundtrip (test_web.WebTests.test_patient_staff_roundtrip) ... ok
+test_room_preferences_roundtrip (test_web.WebTests.test_room_preferences_roundtrip) ... ok
+test_staff_review_persists_chat_after_clear_and_logout (test_web.WebTests.test_staff_review_persists_chat_after_clear_and_logout) ... ok
+test_static_and_unknown_routes (test_web.WebTests.test_static_and_unknown_routes) ... ok
+test_topic_catalog_requires_patient_and_selects_exact_article (test_web.WebTests.test_topic_catalog_requires_patient_and_selects_exact_article) ... ok
+
+----------------------------------------------------------------------
+Ran 56 tests in 12.418s
+
+OK

@@ -1,0 +1,442 @@
+{
+  "library_id": "bedside_buddy_presentation_content",
+  "version": "1.0.0",
+  "language": "en",
+  "provenance": "Original AI-authored fictional scripts for a capstone presentation; not actual patient interactions.",
+  "purpose": "Reusable scripts the robot application can load and select. No patient identifiers are stored here.",
+  "integration_status": "Content file only. Robot loading, speech output, permission handling, and staff notification are not connected or tested.",
+  "selection_policy": {
+    "conversation": "Select a conversation_reply matching scenario, reporter_role, and request_priority. Never select a less urgent reply as a fallback.",
+    "audience_mapping": {
+      "under_6": "caregiver_read_aloud",
+      "6_to_11": "child_with_caregiver",
+      "12_to_17": "teen",
+      "18_plus": "adult"
+    },
+    "entertainment": "Offer a permission_prompt only for routine requests. Play jokes or stories only after explicit permission and a matching audience choice.",
+    "priority_override": "For prompt or urgent requests, defer entertainment. An urgent request interrupts entertainment already playing. Resume only after the application confirms staff follow-up is complete and obtains renewed permission.",
+    "stop": "Honor stop or decline immediately; do not start another item automatically.",
+    "staff_notification": "Scripts do not send alerts. Do not claim notification succeeded without acknowledgment from the actual application.",
+    "missing_match": "Ask a neutral clarification or route to staff; do not invent an acknowledgment or downgrade priority.",
+    "presentation_limit": "Rules are configuration guidance, not executable enforcement. Conversation replies are demonstration scripts, not a clinical triage system."
+  },
+  "field_definitions": {
+    "content_id": "Stable lookup key for a reusable item.",
+    "content_type": "conversation_reply, permission_prompt, joke, or story.",
+    "reporter_role": "patient or caregiver_proxy; applicable to replies and prompts.",
+    "scenario": "Matches bb_scenario_group in the patient master for the demonstration.",
+    "request_priority": "Exact priority match required for conversation replies.",
+    "audience": "Eligible demonstration audience categories for entertainment.",
+    "requires_entertainment_permission": "True means explicit permission is required before playback.",
+    "allowed_request_priorities": "Priorities permitting the prompt or entertainment item.",
+    "text": "Text the application may display or speak after selection rules pass."
+  },
+  "content": [
+    {
+      "content_id": "reply_food_patient",
+      "content_type": "conversation_reply",
+      "scenario": "food",
+      "reporter_role": "patient",
+      "request_priority": "routine",
+      "text": "I can share your meal preference with the staff. They can confirm which options are suitable and available.",
+      "requires_entertainment_permission": false,
+      "delivery_mode": "presentation_only"
+    },
+    {
+      "content_id": "reply_blanket_patient",
+      "content_type": "conversation_reply",
+      "scenario": "blanket",
+      "reporter_role": "patient",
+      "request_priority": "routine",
+      "text": "Thank you for telling me. I can pass your blanket request to the staff. Would you prefer quiet while you wait?",
+      "requires_entertainment_permission": false,
+      "delivery_mode": "presentation_only"
+    },
+    {
+      "content_id": "reply_breathing_patient",
+      "content_type": "conversation_reply",
+      "scenario": "breathing",
+      "reporter_role": "patient",
+      "request_priority": "urgent",
+      "text": "I hear that breathing is difficult. Please use the call button or ask someone nearby to get staff now. Entertainment is paused. This presentation does not send a real alert.",
+      "requires_entertainment_permission": false,
+      "delivery_mode": "presentation_only"
+    },
+    {
+      "content_id": "reply_noise_patient",
+      "content_type": "conversation_reply",
+      "scenario": "noise",
+      "reporter_role": "patient",
+      "request_priority": "routine",
+      "text": "I can pass along your request for a quieter or dimmer room. What change would help most?",
+      "requires_entertainment_permission": false,
+      "delivery_mode": "presentation_only"
+    },
+    {
+      "content_id": "reply_schedule_patient",
+      "content_type": "conversation_reply",
+      "scenario": "schedule",
+      "reporter_role": "patient",
+      "request_priority": "routine",
+      "text": "I do not have a confirmed schedule to share. I can ask the staff to explain the next planned activity.",
+      "requires_entertainment_permission": false,
+      "delivery_mode": "presentation_only"
+    },
+    {
+      "content_id": "reply_nausea_patient",
+      "content_type": "conversation_reply",
+      "scenario": "nausea",
+      "reporter_role": "patient",
+      "request_priority": "prompt",
+      "text": "Thank you for letting me know. I can pass this to the nurse for review. We can leave the story for later.",
+      "requires_entertainment_permission": false,
+      "delivery_mode": "presentation_only"
+    },
+    {
+      "content_id": "reply_company_patient",
+      "content_type": "conversation_reply",
+      "scenario": "company",
+      "reporter_role": "patient",
+      "request_priority": "routine",
+      "text": "I can keep you company. Would you like to talk, hear a gentle joke, or listen to a short story?",
+      "requires_entertainment_permission": false,
+      "delivery_mode": "presentation_only"
+    },
+    {
+      "content_id": "reply_nausea_caregiver_proxy",
+      "content_type": "conversation_reply",
+      "scenario": "nausea",
+      "reporter_role": "caregiver_proxy",
+      "request_priority": "prompt",
+      "text": "Thank you for speaking on your child's behalf. Thank you for letting me know. I can pass this to the nurse for review. We can leave the story for later.",
+      "requires_entertainment_permission": false,
+      "delivery_mode": "presentation_only"
+    },
+    {
+      "content_id": "reply_blanket_caregiver_proxy",
+      "content_type": "conversation_reply",
+      "scenario": "blanket",
+      "reporter_role": "caregiver_proxy",
+      "request_priority": "routine",
+      "text": "Thank you for speaking on your child's behalf. Thank you for telling me. I can pass your blanket request to the staff. Would you prefer quiet while you wait?",
+      "requires_entertainment_permission": false,
+      "delivery_mode": "presentation_only"
+    },
+    {
+      "content_id": "reply_dizzy_caregiver_proxy",
+      "content_type": "conversation_reply",
+      "scenario": "dizzy",
+      "reporter_role": "caregiver_proxy",
+      "request_priority": "prompt",
+      "text": "Thank you for speaking on your child's behalf. Thank you for telling me. I can request a nurse check-in about the dizziness. I will pause entertainment for now.",
+      "requires_entertainment_permission": false,
+      "delivery_mode": "presentation_only"
+    },
+    {
+      "content_id": "reply_pain_patient",
+      "content_type": "conversation_reply",
+      "scenario": "pain",
+      "reporter_role": "patient",
+      "request_priority": "prompt",
+      "text": "Thank you for telling me about the discomfort. I can request a nurse check-in. Let us pause entertainment while that request is handled.",
+      "requires_entertainment_permission": false,
+      "delivery_mode": "presentation_only"
+    },
+    {
+      "content_id": "reply_mobility_patient",
+      "content_type": "conversation_reply",
+      "scenario": "mobility",
+      "reporter_role": "patient",
+      "request_priority": "prompt",
+      "text": "I can request staff assistance with moving. I cannot provide physical support, so let us pause entertainment and focus on that request.",
+      "requires_entertainment_permission": false,
+      "delivery_mode": "presentation_only"
+    },
+    {
+      "content_id": "reply_dizzy_patient",
+      "content_type": "conversation_reply",
+      "scenario": "dizzy",
+      "reporter_role": "patient",
+      "request_priority": "prompt",
+      "text": "Thank you for telling me. I can request a nurse check-in about the dizziness. I will pause entertainment for now.",
+      "requires_entertainment_permission": false,
+      "delivery_mode": "presentation_only"
+    },
+    {
+      "content_id": "reply_noise_caregiver_proxy",
+      "content_type": "conversation_reply",
+      "scenario": "noise",
+      "reporter_role": "caregiver_proxy",
+      "request_priority": "routine",
+      "text": "Thank you for speaking on your child's behalf. I can pass along your request for a quieter or dimmer room. What change would help most?",
+      "requires_entertainment_permission": false,
+      "delivery_mode": "presentation_only"
+    },
+    {
+      "content_id": "reply_family_patient",
+      "content_type": "conversation_reply",
+      "scenario": "family",
+      "reporter_role": "patient",
+      "request_priority": "routine",
+      "text": "I can help request a family call. Who would you like to contact? We will confirm your contact preference before starting.",
+      "requires_entertainment_permission": false,
+      "delivery_mode": "presentation_only"
+    },
+    {
+      "content_id": "reply_chest_caregiver_proxy",
+      "content_type": "conversation_reply",
+      "scenario": "chest",
+      "reporter_role": "caregiver_proxy",
+      "request_priority": "urgent",
+      "text": "I hear that there is new chest discomfort. Please use the call button or ask someone nearby to get staff now. Entertainment is paused. This presentation does not send a real alert.",
+      "requires_entertainment_permission": false,
+      "delivery_mode": "presentation_only"
+    },
+    {
+      "content_id": "reply_chest_patient",
+      "content_type": "conversation_reply",
+      "scenario": "chest",
+      "reporter_role": "patient",
+      "request_priority": "urgent",
+      "text": "I hear that there is new chest discomfort. Please use the call button or ask someone nearby to get staff now. Entertainment is paused. This presentation does not send a real alert.",
+      "requires_entertainment_permission": false,
+      "delivery_mode": "presentation_only"
+    },
+    {
+      "content_id": "reply_food_caregiver_proxy",
+      "content_type": "conversation_reply",
+      "scenario": "food",
+      "reporter_role": "caregiver_proxy",
+      "request_priority": "routine",
+      "text": "Thank you for speaking on your child's behalf. I can share your meal preference with the staff. They can confirm which options are suitable and available.",
+      "requires_entertainment_permission": false,
+      "delivery_mode": "presentation_only"
+    },
+    {
+      "content_id": "reply_schedule_caregiver_proxy",
+      "content_type": "conversation_reply",
+      "scenario": "schedule",
+      "reporter_role": "caregiver_proxy",
+      "request_priority": "routine",
+      "text": "Thank you for speaking on your child's behalf. I do not have a confirmed schedule to share. I can ask the staff to explain the next planned activity.",
+      "requires_entertainment_permission": false,
+      "delivery_mode": "presentation_only"
+    },
+    {
+      "content_id": "reply_pain_caregiver_proxy",
+      "content_type": "conversation_reply",
+      "scenario": "pain",
+      "reporter_role": "caregiver_proxy",
+      "request_priority": "prompt",
+      "text": "Thank you for speaking on your child's behalf. Thank you for telling me about the discomfort. I can request a nurse check-in. Let us pause entertainment while that request is handled.",
+      "requires_entertainment_permission": false,
+      "delivery_mode": "presentation_only"
+    },
+    {
+      "content_id": "offer_entertainment_patient",
+      "content_type": "permission_prompt",
+      "reporter_role": "patient",
+      "text": "Would you like a gentle joke or a short story? You can say stop at any time.",
+      "requires_entertainment_permission": false,
+      "allowed_request_priorities": [
+        "routine"
+      ]
+    },
+    {
+      "content_id": "offer_entertainment_caregiver_proxy",
+      "content_type": "permission_prompt",
+      "reporter_role": "caregiver_proxy",
+      "text": "Would you like a short story or a gentle joke to read together? You can say stop at any time.",
+      "requires_entertainment_permission": false,
+      "allowed_request_priorities": [
+        "routine"
+      ]
+    },
+    {
+      "content_id": "J01",
+      "content_type": "joke",
+      "audience": [
+        "child_with_caregiver",
+        "teen",
+        "adult",
+        "caregiver_read_aloud"
+      ],
+      "theme": "gentle_humor",
+      "text": "Buddy packed three umbrellas for a picnic. One for the rain, one for a friend, and one for the sandwich that insisted on staying dry.",
+      "requires_entertainment_permission": true,
+      "allowed_request_priorities": [
+        "routine"
+      ]
+    },
+    {
+      "content_id": "J02",
+      "content_type": "joke",
+      "audience": [
+        "child_with_caregiver",
+        "teen",
+        "adult",
+        "caregiver_read_aloud"
+      ],
+      "theme": "gentle_humor",
+      "text": "Buddy asked a pillow about its weekend plans. The pillow said, \"Nothing too exciting. I am hoping to stay in and support a few dreams.\"",
+      "requires_entertainment_permission": true,
+      "allowed_request_priorities": [
+        "routine"
+      ]
+    },
+    {
+      "content_id": "J03",
+      "content_type": "joke",
+      "audience": [
+        "child_with_caregiver",
+        "teen",
+        "adult",
+        "caregiver_read_aloud"
+      ],
+      "theme": "gentle_humor",
+      "text": "A tiny robot opened a bakery and made exactly one cookie. Its sign said, \"Small batch. Very small batch.\"",
+      "requires_entertainment_permission": true,
+      "allowed_request_priorities": [
+        "routine"
+      ]
+    },
+    {
+      "content_id": "J04",
+      "content_type": "joke",
+      "audience": [
+        "child_with_caregiver",
+        "teen",
+        "adult",
+        "caregiver_read_aloud"
+      ],
+      "theme": "gentle_humor",
+      "text": "Buddy tried to organize a shelf of books by how adventurous they were. The travel guide immediately asked for a window seat.",
+      "requires_entertainment_permission": true,
+      "allowed_request_priorities": [
+        "routine"
+      ]
+    },
+    {
+      "content_id": "J05",
+      "content_type": "joke",
+      "audience": [
+        "child_with_caregiver",
+        "teen",
+        "adult",
+        "caregiver_read_aloud"
+      ],
+      "theme": "gentle_humor",
+      "text": "A turtle asked Buddy to set a timer for its race. Buddy asked, \"Seconds or minutes?\" The turtle said, \"Let us start with a calendar.\"",
+      "requires_entertainment_permission": true,
+      "allowed_request_priorities": [
+        "routine"
+      ]
+    },
+    {
+      "content_id": "J06",
+      "content_type": "joke",
+      "audience": [
+        "child_with_caregiver",
+        "teen",
+        "adult",
+        "caregiver_read_aloud"
+      ],
+      "theme": "gentle_humor",
+      "text": "Buddy brought a notebook to watch the clouds. The first note said, \"Excellent sheep. Surprisingly few fences.\"",
+      "requires_entertainment_permission": true,
+      "allowed_request_priorities": [
+        "routine"
+      ]
+    },
+    {
+      "content_id": "S04",
+      "content_type": "story",
+      "audience": [
+        "teen",
+        "adult"
+      ],
+      "title": "The Window Seat",
+      "theme": "everyday_kindness",
+      "text": "At a small railway station, an old wooden bench faced a window. Every morning, a traveler sat there and drew one thing outside: a bicycle, a puddle, a crooked chimney. One day, she left a spare pencil beside her notebook. A stranger asked to add the station cat. The next traveler drew the cat's rather grand imaginary hat. Over the following weeks, the notebook became a collection of little moments. When its last page was filled, the station keeper placed it on a shelf and opened a new one. Beside it stood a simple sign: \"There is room for your view, too.\"",
+      "requires_entertainment_permission": true,
+      "allowed_request_priorities": [
+        "routine"
+      ]
+    },
+    {
+      "content_id": "S05",
+      "content_type": "story",
+      "audience": [
+        "teen",
+        "adult"
+      ],
+      "title": "The Unhurried Garden",
+      "theme": "patience",
+      "text": "Nora planted three pots on her windowsill. The first sprouted quickly. The second took another week. The third appeared to be doing nothing at all. Each morning, Nora turned the pots toward the light and wrote down one small thing she noticed. There was a new leaf, a visiting sparrow, or a shadow shaped like a boat. One afternoon, a green tip appeared in the third pot. Nora smiled and added it to her notebook. By then, the windowsill had given her more than three plants. It had given her a reason to notice something new each day.",
+      "requires_entertainment_permission": true,
+      "allowed_request_priorities": [
+        "routine"
+      ]
+    },
+    {
+      "content_id": "S06",
+      "content_type": "story",
+      "audience": [
+        "teen",
+        "adult"
+      ],
+      "title": "The Map of Small Places",
+      "theme": "curiosity",
+      "text": "Eli found a map with no mountains, highways, or famous cities. Instead, it marked the best place to hear rain, a wall that caught the evening light, and a bench beside a fragrant rosemary bush. Curious, Eli followed its winding route. At each stop, there was something easy to miss and pleasant to notice. The last mark led to a blank square labeled \"Your discovery.\" Eli thought of the corner where the bakery window fogged up each morning. He drew a tiny loaf on the map, then left it for the next explorer. A small place had become part of a larger story.",
+      "requires_entertainment_permission": true,
+      "allowed_request_priorities": [
+        "routine"
+      ]
+    },
+    {
+      "content_id": "S01",
+      "content_type": "story",
+      "audience": [
+        "caregiver_read_aloud",
+        "child_with_caregiver"
+      ],
+      "title": "The Little Lantern",
+      "theme": "friendship",
+      "text": "Milo the mouse found a lantern no bigger than an acorn. \"That will never light the whole forest,\" said a beetle. \"Perhaps it only needs to light our next step,\" Milo replied. They walked together, noticing a silver leaf, a smooth stone, and a puddle that held one bright star. At the old oak, they met a moth who had lost the path home. Milo lifted the lantern, and the three followed its small circle of light. When they reached the moth's branch, she smiled. The lantern had not lit the whole forest. It had been enough for three friends to find their way.",
+      "requires_entertainment_permission": true,
+      "allowed_request_priorities": [
+        "routine"
+      ]
+    },
+    {
+      "content_id": "S02",
+      "content_type": "story",
+      "audience": [
+        "caregiver_read_aloud",
+        "child_with_caregiver"
+      ],
+      "title": "The Cloud with a Pocket",
+      "theme": "imagination",
+      "text": "A little cloud wished it had a pocket. It wanted somewhere to keep the shapes it liked best: a rabbit, a sailboat, and a very round pear. The wind suggested a different plan. \"Show them to someone,\" it said. So the cloud floated over a garden and became a rabbit. A child pointed and laughed. Over a lake, it became a sailboat. A painter reached for a brush. Finally, it made the roundest pear anyone had seen. By sunset, the cloud had no pocket, but its shapes were tucked into drawings, stories, and happy memories all across the town.",
+      "requires_entertainment_permission": true,
+      "allowed_request_priorities": [
+        "routine"
+      ]
+    },
+    {
+      "content_id": "S03",
+      "content_type": "story",
+      "audience": [
+        "caregiver_read_aloud",
+        "child_with_caregiver"
+      ],
+      "title": "The Quiet Orchestra",
+      "theme": "teamwork",
+      "text": "In a garden behind a blue gate, a snail decided to start an orchestra. The cricket could chirp, the sparrow could whistle, and the breeze could rustle the leaves. \"What will you play?\" asked the sparrow. The snail thought for a long time. Then it lifted a tiny twig and counted everyone in. The first song was much too fast. The second had a rather surprising ending. On the third try, they listened to one another. The garden filled with a gentle tune. The snail never made a sound, but every musician agreed that the little conductor belonged in the orchestra.",
+      "requires_entertainment_permission": true,
+      "allowed_request_priorities": [
+        "routine"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Added browser read-aloud chat replies and a smooth speaking mouth animation. Includes mute, stop, interruption cleanup, stale callback guards, and reduced-motion support. Mouth animation follows speech start/end; it is not phoneme-level lip synchronization.

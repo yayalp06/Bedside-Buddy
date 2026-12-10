@@ -1,0 +1,290 @@
+[
+  {
+    "id": "requests",
+    "title": "Comfort requests",
+    "tags": "request water blanket pillow bathroom help staff",
+    "body": "Buddy can draft a comfort request for water, a blanket, or a pillow. Review the draft and confirm before it is saved in the local demo. Saving does not alert or notify hospital staff. For an actual need, use your hospital call button or speak to staff.",
+    "source": "Bedside Buddy project guidance",
+    "approved": true
+  },
+  {
+    "id": "status",
+    "title": "Request status",
+    "tags": "history open acknowledged resolved queue",
+    "body": "A saved demo request starts as open. Staff can acknowledge it or mark it resolved with a note. Use Refresh to see changes. These statuses describe local demonstration records, not proof that real care was provided.",
+    "source": "Bedside Buddy project guidance",
+    "approved": true
+  },
+  {
+    "id": "family",
+    "title": "Family connections",
+    "tags": "family permission consent grant revoke privacy",
+    "body": "The patient chooses whether to grant a family account access. A grant shares only the synthetic patient ID and name. A patient can revoke it. Family users must refresh to see the current permission. Live messages and calls are not connected.",
+    "source": "Bedside Buddy project guidance",
+    "approved": true
+  },
+  {
+    "id": "privacy",
+    "title": "Your conversation and privacy",
+    "tags": "memory clear cloud private data",
+    "body": "Local knowledge mode searches articles on this computer. With AI conversation enabled, chat text, recent conversation context, and matching articles are sent to OpenAI. Source patient records and saved preferences are not attached. Clear conversation removes the local session history, but does not retract data already sent. Use synthetic information only.",
+    "source": "Bedside Buddy project guidance",
+    "approved": true
+  },
+  {
+    "id": "entertainment",
+    "title": "Entertainment choices",
+    "tags": "joke story stories entertainment permission audience",
+    "body": "Use the entertainment panel for the included jokes and stories. Permission, audience, and unresolved prompt or urgent source/live scenarios determine availability. Stop and withdraw permission clears the display and disables future selections until permission is granted again.",
+    "source": "Bedside Buddy project guidance",
+    "approved": true
+  },
+  {
+    "id": "capabilities",
+    "title": "What Buddy can do",
+    "tags": "robot capabilities help AI chatbot",
+    "body": "Buddy is an on-screen companion prototype. It can search a knowledge library, chat when an AI model is configured, and draft requests. It does not operate physical hardware, contact staff, monitor health, or access hospital systems.",
+    "source": "Bedside Buddy project guidance",
+    "approved": true
+  },
+  {
+    "id": "preferences",
+    "title": "Personal preferences",
+    "tags": "activity favorite meal food preference",
+    "body": "The preference panel saves an activity or meal preference in the local database. A preference is not a diet order, booking, or instruction sent to staff. Ask staff about food and activity restrictions. Saved preferences are not automatically sent to the AI model.",
+    "source": "Bedside Buddy project guidance",
+    "approved": true
+  },
+  {
+    "id": "notes",
+    "title": "Personal notes",
+    "tags": "journal notes remember thoughts",
+    "body": "The notes panel saves a thought in your local synthetic patient account. Chat itself keeps only a limited recent session history. A saved note is separate from that conversation and is not a message delivered to staff.",
+    "source": "Bedside Buddy project guidance",
+    "approved": true
+  },
+  {
+    "id": "care",
+    "title": "Questions for your care team",
+    "tags": "medication diagnosis treatment care questions nurse doctor",
+    "body": "Buddy does not provide medical advice. You can write down questions such as: What is the next step? Who should I ask about this? Can someone explain that in simpler terms? Ask your care team for answers specific to you.",
+    "source": "Bedside Buddy authored nonclinical conversation prompt",
+    "approved": true
+  },
+  {
+    "id": "hospital",
+    "title": "Hospital details",
+    "tags": "visiting hours wifi parking schedule appointments hospital",
+    "body": "This demo has no verified hospital-specific policies, visiting hours, Wi-Fi credentials, appointments, menus, or staff schedules. Ask your hospital staff for current details. Do not treat a general conversation as a hospital policy source.",
+    "source": "Bedside Buddy project guidance",
+    "approved": true
+  },
+  {
+    "id": "quiet",
+    "title": "A quiet pause",
+    "tags": "relax quiet calm grounding anxious worried",
+    "body": "If you would like a quiet moment, notice a few colors around you and the feeling of a familiar object in your hand. You can choose silence or conversation. This is a general companionship activity; tell staff if you feel unwell or need support.",
+    "source": "Bedside Buddy authored nonclinical conversation prompt",
+    "approved": true
+  },
+  {
+    "id": "company",
+    "title": "A little company",
+    "tags": "lonely company companionship conversation talk",
+    "body": "You can choose a topic you enjoy: a favorite place, music, a hobby, or a small thing that made today different. There is no need to share anything personal. Buddy can listen within the limits of this demonstration.",
+    "source": "Bedside Buddy authored nonclinical conversation prompt",
+    "approved": true
+  },
+  {
+    "id": "music",
+    "title": "Music memories",
+    "tags": "music song songs band instruments",
+    "body": "Music can be a starting point for conversation. Think about a song associated with a place, season, or celebration. You could describe its rhythm or the instruments you notice. Buddy cannot play audio in this version.",
+    "source": "Bedside Buddy authored nonclinical conversation prompt",
+    "approved": true
+  },
+  {
+    "id": "nature",
+    "title": "Nature observations",
+    "tags": "nature outdoors trees flowers garden bird birds",
+    "body": "A nature conversation can begin with something small: the shape of a leaf, the sound of rain, or a bird you have seen. You can describe an outdoor place from memory, or imagine the details of a peaceful garden.",
+    "source": "Bedside Buddy authored nonclinical conversation prompt",
+    "approved": true
+  },
+  {
+    "id": "travel",
+    "title": "Places and travel",
+    "tags": "travel vacation places city beach mountain trip",
+    "body": "For a travel conversation, choose a place you know or would like to learn about. What draws your attention: its buildings, landscapes, food traditions, or history? Buddy cannot make reservations or verify current travel conditions.",
+    "source": "Bedside Buddy authored nonclinical conversation prompt",
+    "approved": true
+  },
+  {
+    "id": "hobbies",
+    "title": "Hobbies and interests",
+    "tags": "hobby hobbies craft crafts collection interests",
+    "body": "A hobby conversation can explore what you enjoy making, collecting, learning, or observing. You might explain how you first became interested, what you would like to try next, or an achievement you remember.",
+    "source": "Bedside Buddy authored nonclinical conversation prompt",
+    "approved": true
+  },
+  {
+    "id": "art",
+    "title": "Art appreciation",
+    "tags": "art drawing painting color sketch",
+    "body": "You do not need specialist knowledge to discuss art. Consider colors, shapes, mood, or what a picture reminds you of. A simple creative prompt is to imagine a postcard with three shapes and two colors.",
+    "source": "Bedside Buddy authored nonclinical conversation prompt",
+    "approved": true
+  },
+  {
+    "id": "reading",
+    "title": "Reading interests",
+    "tags": "books reading novel poetry author",
+    "body": "You can talk about a book you enjoyed, a character you remember, or a kind of writing you would like to explore. A discussion can focus on themes without retelling an entire copyrighted work. Buddy does not have a full-text book library.",
+    "source": "Bedside Buddy authored nonclinical conversation prompt",
+    "approved": true
+  },
+  {
+    "id": "journal",
+    "title": "Journaling prompts",
+    "tags": "journaling writing reflection diary",
+    "body": "A short journaling prompt is: What is one thing I noticed today? Other options are a pleasant memory, a question to ask later, or something you would like someone to understand. You decide whether to save a note.",
+    "source": "Bedside Buddy authored nonclinical conversation prompt",
+    "approved": true
+  },
+  {
+    "id": "gratitude",
+    "title": "Small positive moments",
+    "tags": "gratitude positive appreciate thankful",
+    "body": "If this topic feels right for you, name one small thing you appreciated today. It could be a kind word, a color, or a familiar sound. You can also skip the exercise; there is no pressure to feel positive.",
+    "source": "Bedside Buddy authored nonclinical conversation prompt",
+    "approved": true
+  },
+  {
+    "id": "memories",
+    "title": "Familiar memories",
+    "tags": "memory memories childhood favorite remember",
+    "body": "You can choose a comfortable memory and describe one detail: a place, a smell, a sound, or a person. You can keep names private. If a memory is uncomfortable, choose a different topic or stop.",
+    "source": "Bedside Buddy authored nonclinical conversation prompt",
+    "approved": true
+  },
+  {
+    "id": "seasons",
+    "title": "Seasons and weather",
+    "tags": "season seasons weather spring summer autumn winter",
+    "body": "A conversation about seasons can explore favorite colors, familiar sounds, or traditions. This library does not provide current weather forecasts. Buddy can talk generally about seasonal experiences.",
+    "source": "Bedside Buddy authored nonclinical conversation prompt",
+    "approved": true
+  },
+  {
+    "id": "ocean",
+    "title": "Ocean curiosity",
+    "tags": "ocean sea beach waves marine",
+    "body": "Oceans connect many kinds of environments, from shallow coastal waters to deep regions with little sunlight. For a nonclinical conversation, choose a topic such as tides, coral shapes, sailing history, or favorite seaside memories.",
+    "source": "Bedside Buddy authored nonclinical conversation prompt",
+    "approved": true
+  },
+  {
+    "id": "space",
+    "title": "Space curiosity",
+    "tags": "space stars planet astronomy moon",
+    "body": "Astronomy invites questions about the Moon, planets, stars, and how people observe the sky. You might begin by describing a night sky you remember. This local article is a conversation starter, not a live astronomy news source.",
+    "source": "Bedside Buddy authored nonclinical conversation prompt",
+    "approved": true
+  },
+  {
+    "id": "garden",
+    "title": "Garden ideas",
+    "tags": "gardening garden plants flowers growing",
+    "body": "A garden can be imagined around colors, scents, shapes, or useful plants. For conversation, plan a tiny imaginary garden with three plants and a place to sit. Ask staff before bringing real plants into a care setting.",
+    "source": "Bedside Buddy authored nonclinical conversation prompt",
+    "approved": true
+  },
+  {
+    "id": "photography",
+    "title": "Photography interests",
+    "tags": "photography photo camera pictures",
+    "body": "A photography conversation can consider light, framing, texture, or a meaningful subject. Try describing a photograph without showing it: what is nearest, what is far away, and what detail holds your attention? No image upload is connected.",
+    "source": "Bedside Buddy authored nonclinical conversation prompt",
+    "approved": true
+  },
+  {
+    "id": "language",
+    "title": "Words and languages",
+    "tags": "language words translation speaking vocabulary",
+    "body": "You can explore everyday words, word origins, or phrases in another language. Buddy is not a qualified medical interpreter. For care instructions or consent, ask staff for an appropriate interpreter.",
+    "source": "Bedside Buddy authored nonclinical conversation prompt",
+    "approved": true
+  },
+  {
+    "id": "games",
+    "title": "Word games",
+    "tags": "games word alphabet categories puzzle",
+    "body": "A simple word activity is to choose a category and name one item for each letter you can think of. You can stop at any point or choose a topic you enjoy. Entertainment content is offered through the separate permission-controlled panel.",
+    "source": "Bedside Buddy authored nonclinical conversation prompt",
+    "approved": true
+  },
+  {
+    "id": "learning",
+    "title": "Learning something new",
+    "tags": "learn learning curiosity education skills",
+    "body": "A useful way to explore a new topic is to begin with one small question, connect it to something familiar, then ask for an example. Buddy can explain general nonclinical topics, but answers may need verification.",
+    "source": "Bedside Buddy authored nonclinical conversation prompt",
+    "approved": true
+  },
+  {
+    "id": "accessibility",
+    "title": "Using the interface",
+    "tags": "accessibility keyboard text motion buttons screen",
+    "body": "The app supports keyboard navigation, labeled forms, visible focus indicators, and reduced-motion preferences for blinking eyes. It has no voice input or speech output yet. Your browser can zoom the page to make text larger.",
+    "source": "Bedside Buddy project guidance",
+    "approved": true
+  },
+  {
+    "id": "cloud",
+    "title": "AI mode and local mode",
+    "tags": "AI model online offline cloud connection internet",
+    "body": "Local knowledge mode provides article-based replies without an external model. AI mode uses a configured OpenAI model and recent chat context for conversational responses. AI mode needs internet access and API access. The app identifies which mode generated each reply.",
+    "source": "Bedside Buddy project guidance",
+    "approved": true
+  },
+  {
+    "id": "clear",
+    "title": "Clearing a conversation",
+    "tags": "clear reset forget history memory conversation",
+    "body": "Clear conversation removes the session history used for subsequent replies and clears unsaved request drafts. Signing out also removes that session history. Saved requests, notes, and preferences remain in the local patient database.",
+    "source": "Bedside Buddy project guidance",
+    "approved": true
+  },
+  {
+    "id": "staff",
+    "title": "The staff demonstration",
+    "tags": "staff queue acknowledge resolve desk",
+    "body": "Staff users can view the local request queue, add an acknowledgement note, and resolve a request. They cannot use the patient chat endpoint. The demonstration does not send email, text messages, push alerts, or hospital call signals.",
+    "source": "Bedside Buddy project guidance",
+    "approved": true
+  },
+  {
+    "id": "data",
+    "title": "Synthetic data",
+    "tags": "dataset patients source synthetic demo records",
+    "body": "The project includes 100 synthetic patient profiles. Original source snapshots are kept separate from requests created during the demonstration. Aggregate source values are not treated as newly observed events or live clinical measurements.",
+    "source": "Bedside Buddy project guidance",
+    "approved": true
+  },
+  {
+    "id": "knowledge",
+    "title": "The knowledge library",
+    "tags": "knowledge database articles search library sources",
+    "body": "The knowledge library stores reviewed articles and uses SQLite full-text search to retrieve relevant passages. Article source labels identify local project guidance or authored conversation prompts. These articles are not hospital-approved policies or clinical references. An operator can import more reviewed articles with the knowledge command-line tool.",
+    "source": "Bedside Buddy project guidance",
+    "approved": true
+  },
+  {
+    "id": "limitations",
+    "title": "Understanding model limitations",
+    "tags": "accuracy hallucination uncertainty errors trustworthy",
+    "body": "AI can make mistakes or produce confident statements without enough evidence. Buddy should identify uncertainty about hospital-specific facts and refer care questions to staff. Source labels indicate retrieved articles; they do not certify that every generated statement is correct.",
+    "source": "Bedside Buddy project guidance",
+    "approved": true
+  }
+]
